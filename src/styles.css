@@ -1,0 +1,126 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-body: "Inter", sans-serif;
+  --font-display: "Instrument Serif", serif;
+
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-accent: hsl(var(--accent));
+
+  /* shadcn passthrough (kept so any shadcn component still works) */
+  --color-background: hsl(var(--bg));
+  --color-foreground: hsl(var(--text));
+  --color-card: hsl(var(--surface));
+  --color-card-foreground: hsl(var(--text));
+  --color-popover: hsl(var(--surface));
+  --color-popover-foreground: hsl(var(--text));
+  --color-primary: hsl(var(--text));
+  --color-primary-foreground: hsl(var(--bg));
+  --color-secondary: hsl(var(--surface));
+  --color-secondary-foreground: hsl(var(--text));
+  --color-muted-foreground: hsl(var(--muted));
+  --color-accent-foreground: hsl(var(--text));
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: hsl(var(--text));
+  --color-border: hsl(var(--stroke));
+  --color-input: hsl(var(--stroke));
+  --color-ring: hsl(var(--muted));
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent: 0 0% 96%;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--stroke));
+  }
+  html,
+  body {
+    background-color: hsl(var(--bg));
+    color: hsl(var(--text));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Accent gradient (used on logo ring, hover borders, progress) ---------- */
+.accent-gradient {
+  background-image: linear-gradient(90deg, #89aacc 0%, #4e85bf 100%);
+}
+.accent-gradient-animated {
+  background-image: linear-gradient(90deg, #89aacc 0%, #4e85bf 50%, #89aacc 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes role-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@utility animate-scroll-down {
+  animation: scroll-down 1.5s ease-in-out infinite;
+}
+@utility animate-role-fade-in {
+  animation: role-fade-in 0.4s ease-out;
+}
+
+/* Halftone overlay */
+.halftone {
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Liquid glass surface */
+.glass {
+  background-color: hsl(var(--surface) / 0.6);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid hsl(0 0% 100% / 0.06);
+}
